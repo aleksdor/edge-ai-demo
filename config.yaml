@@ -1,0 +1,38 @@
+# edge-ai-demo configuration
+# Reference config for the on-device classification pipeline.
+
+model:
+  # Path to the ONNX classification model (NOT bundled — download separately).
+  # Example: MobileNet v2 from the ONNX Model Zoo
+  #   https://github.com/onnx/models/tree/main/validated/vision/classification/mobilenet
+  path: models/mobilenetv2-12.onnx
+
+  # Input tensor name. Leave null to auto-detect the first model input.
+  input_name: null
+
+  # Expected input size (height, width) the frame is resized to.
+  input_size: [224, 224]
+
+  # Mean / std for normalization (ImageNet defaults; adjust to your model).
+  mean: [0.485, 0.456, 0.406]
+  std:  [0.229, 0.224, 0.225]
+
+  # Apply softmax to raw logits before reading confidence.
+  apply_softmax: true
+
+labels:
+  # Path to a newline-separated list of class names.
+  path: labels.txt
+
+decision:
+  # Minimum confidence to accept a classification at all.
+  min_confidence: 0.50
+
+  # Per-class action rules. Action is one of: ALERT, LOG, IGNORE.
+  # A class meeting its threshold maps to its action; otherwise falls back to default_action.
+  rules:
+    person:  { threshold: 0.60, action: ALERT }
+    vehicle: { threshold: 0.55, action: LOG }
+    drone:   { threshold: 0.55, action: ALERT }
+    bird:    { threshold: 0.50, action: IGNORE }
+  default_action: LOG

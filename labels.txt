@@ -1,0 +1,5 @@
+person
+vehicle
+drone
+bird
+background

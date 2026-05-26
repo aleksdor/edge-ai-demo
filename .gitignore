@@ -1,0 +1,42 @@
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Models / weights (NOT committed — download separately, see README)
+models/
+*.onnx
+*.pt
+*.pth
+*.tflite
+
+# Sample media (bring your own)
+sample/*.jpg
+sample/*.jpeg
+sample/*.png
+sample/*.mp4
+!sample/README.md
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
